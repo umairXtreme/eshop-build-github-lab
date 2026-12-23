@@ -5,7 +5,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <AspNetVersion>11.0.1</AspNetVersion>
     <SystemExtensionVersion>11.0.1</SystemExtensionVersion>
-    <EntityFramworkCoreVersion>11.0.0</EntityFramworkCoreVersion>
+    <EntityFramworkCoreVersion>11.0.1</EntityFramworkCoreVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Ardalis.ApiEndpoints" Version="4.1.0" />
