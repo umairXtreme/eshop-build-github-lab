@@ -7,7 +7,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
-      BUILD_OUTPUT: ${{ runner.temp }}/BuildOutput
+        BUILD_OUTPUT: ${{ github.workspace }}/BuildOutput
     steps:
       - uses: actions/checkout@v5
         with:
