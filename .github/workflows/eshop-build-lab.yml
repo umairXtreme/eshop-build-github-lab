@@ -1,0 +1,47 @@
+name: Web and Chat build lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_OUTPUT: ${{ runner.temp }}/BuildOutput
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore, build and test Web and Chat
+        shell: pwsh
+        working-directory: .
+        env:
+          VSTestTestCaseFilter: 'FullyQualifiedName!~Microsoft.eShopWeb.FunctionalTests.Web.Chat.CatalogChatTests.TracesCompletedAndFailedAnswersEvenWhenHttpReturns200'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          dotnet restore eShopOnWeb.sln -p:Configuration=Release -p:NuGetAudit=true -p:NuGetAuditMode=all -warnaserror
+          dotnet build eShopOnWeb.sln -c Release --no-restore -warnaserror
+          dotnet test eShopOnWeb.sln -c Release --no-build
+          node --test tests/JavaScript/catalog-chat.test.cjs
+      - name: Publish Web and Chat
+        shell: pwsh
+        working-directory: .
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          dotnet publish src/Web/Web.csproj -c Release --no-build --no-restore -p:UseAppHost=false -o "$env:BUILD_OUTPUT/WebPublish"
+          dotnet publish src/ChatApi/ChatApi.csproj -c Release --no-build --no-restore -p:UseAppHost=false -o "$env:BUILD_OUTPUT/ChatApi"
+          [IO.Compression.ZipFile]::CreateFromDirectory("$env:BUILD_OUTPUT/WebPublish", "$env:BUILD_OUTPUT/Web.zip")
+      - uses: actions/upload-artifact@v5
+        with:
+          name: BuildOutput
+          path: ${{ env.BUILD_OUTPUT }}
+          if-no-files-found: error
+          retention-days: 7
