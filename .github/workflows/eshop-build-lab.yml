@@ -43,7 +43,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          docker build --pull --platform linux/amd64 --file src/ChatApi/Dockerfile --tag "eshop-chat:${{ github.run_id }}" "$env:BUILD_OUTPUT/ChatApi"
+          docker build --pull --platform linux/amd64 --file src/ChatApi/Dockerfile-Missing --tag "eshop-chat:${{ github.run_id }}" "$env:BUILD_OUTPUT/ChatApi"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           docker save --output "$env:BUILD_OUTPUT/ChatApi.tar" "eshop-chat:${{ github.run_id }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
