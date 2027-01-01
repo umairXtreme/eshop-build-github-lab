@@ -59,7 +59,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           docker save --output "$env:BUILD_OUTPUT/ChatApi.tar" "eshop-chat:${{ github.run_id }}"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: BuildOutput
           path: ${{ env.BUILD_OUTPUT }}
